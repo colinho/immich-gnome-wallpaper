@@ -18,7 +18,9 @@ Use your Immich credentials to authenticate:
 ### Option 2: API Key
 You can also authenticate using an API key instead of email/password:
 1. Go to your Immich server settings
-2. Create an API key (Account > API Keys)
+2. Create an API key (Account > API Keys) with these permissions enabled:
+   **user read, library read, album read, asset read, asset download, asset view**
+   (all read-only; no write/admin scopes needed - see README "API key permissions")
 3. In the extension preferences, select "API Key" as the authentication type
 4. Enter your API key
 
@@ -63,3 +65,6 @@ journalctl -f -o cat /usr/bin/gnome-shell
 - Check that the credentials are valid
 - Make sure the Immich server is accessible from your network
 - If using API key, verify the key is still valid and has not expired
+- If using API key, verify the key has the required permissions (see README
+  "API key permissions"). A key missing a permission fails silently: connection
+  test and album refresh still work, but "Next Wallpaper" does nothing.

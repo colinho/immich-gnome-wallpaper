@@ -214,6 +214,29 @@ The extension uses the following Immich API endpoints:
 - `GET /api/assets/{id}/thumbnail?size=preview` - Download photo (preview quality)
 - `GET /api/assets/{id}/original` - Download photo (original quality)
 
+### API key permissions
+
+On Immich 3.x, API keys are created with per-permission scopes. If you
+authenticate with an API key, it must have these permissions enabled
+(all read-only; no write, upload, delete or admin scopes are needed):
+
+| Permission | Endpoints it covers |
+|---|---|
+| user read | `GET /api/users/me` |
+| library read | `POST /api/search/random` |
+| album read | `GET /api/albums` |
+| asset read | `GET /api/assets/{id}` (metadata/EXIF) |
+| asset download | `GET /api/assets/{id}/original` (best quality) |
+| asset view | `GET /api/assets/{id}/thumbnail?size=preview` (preview quality) |
+
+A key that is missing a permission fails silently in the UI: the
+connection test and album refresh still work, but "Next Wallpaper" does
+nothing. The server replies 403 with a message such as
+`Missing required permission: asset.download`. Note that the image
+quality setting selects which download endpoint is used, so a key
+missing `asset download` breaks best quality while preview keeps
+working, and vice versa.
+
 ## License
 
 GPL-2.0-or-later
